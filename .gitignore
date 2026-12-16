@@ -1,5 +1,3 @@
-.gitignore
-.metadata 
 *.class
 *.log
 *.pyc
@@ -13,7 +11,8 @@
 .swiftpm/
 migrate_working_dir/
 
-
+*.gitignore
+*.metadata 
 *.iml
 *.ipr
 *.iws
