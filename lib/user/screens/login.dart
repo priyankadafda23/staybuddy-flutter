@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../resources/database_helper.dart';
+import '../../resources/user_session.dart';
 import '../../resources/validators.dart';
 import './register.dart';
 import './home_header.dart';
@@ -41,6 +42,8 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
       );
       return;
     }
+
+    UserSession.instance.setUser(user);
 
     Navigator.push(
       context,

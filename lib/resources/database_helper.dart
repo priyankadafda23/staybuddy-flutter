@@ -26,6 +26,7 @@ class DatabaseHelper {
       version: 2,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
+      onOpen: _createAdminsTable,
     );
   }
 

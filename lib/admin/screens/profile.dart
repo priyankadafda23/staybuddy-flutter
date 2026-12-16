@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:staybuddy/admin/screens/about.dart';
 import 'package:staybuddy/admin/screens/forgot_password.dart';
-import 'package:staybuddy/admin/screens/login.dart';
 import 'package:staybuddy/admin/screens/privacy_policy.dart';
+import 'package:staybuddy/screens/splash_screen.dart';
 import '../widgets/admin_navbar.dart';
 
 class AdminProfile extends StatefulWidget {
@@ -77,7 +77,7 @@ class _AdminProfileState extends State<AdminProfile> {
             // ======================================
             // EMAIL
             // ======================================
-            const Text('admin001@gmail.com', style: TextStyle(fontSize: 16)),
+            const Text('admin@staybuddy.com', style: TextStyle(fontSize: 16)),
 
             const SizedBox(height: 72),
 
@@ -141,11 +141,12 @@ class _AdminProfileState extends State<AdminProfile> {
 
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.push(
+                  Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const AdminLoginScreen(),
+                      builder: (context) => const SplashScreen(),
                     ),
+                    (route) => false,
                   );
                 },
 

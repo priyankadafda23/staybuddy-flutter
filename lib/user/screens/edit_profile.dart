@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../resources/database_helper.dart';
+import '../../resources/user_session.dart';
 import '../widgets/user_navbar.dart';
 
 class EditProfile extends StatefulWidget {
@@ -9,17 +11,18 @@ class EditProfile extends StatefulWidget {
 }
 
 class _EditProfileState extends State<EditProfile> {
-  final TextEditingController nameController = TextEditingController(
-    text: 'Darshan Parmar',
-  );
+  late final TextEditingController nameController;
+  late final TextEditingController emailController;
+  late final TextEditingController mobileController;
 
-  final TextEditingController emailController = TextEditingController(
-    text: 'dparmar259@rku.ac.in',
-  );
-
-  final TextEditingController mobileController = TextEditingController(
-    text: '+91 50137 46913',
-  );
+  @override
+  void initState() {
+    super.initState();
+    final user = UserSession.instance.currentUser.value;
+    nameController = TextEditingController(text: user?.name ?? '');
+    emailController = TextEditingController(text: user?.email ?? '');
+    mobileController = TextEditingController(text: user?.phone ?? '');
+  }
 
   @override
   void dispose() {
@@ -29,12 +32,36 @@ class _EditProfileState extends State<EditProfile> {
     super.dispose();
   }
 
-  void saveChanges() {
-    // Later you can save these values to your database.
+  Future<void> saveChanges() async {
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    final phone = mobileController.text.trim();
 
+    if (name.isEmpty || email.isEmpty || phone.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill in all fields')),
+      );
+      return;
+    }
+
+    final current = UserSession.instance.currentUser.value;
+    if (current != null) {
+      final updated = current.copyWith(
+        name: name,
+        email: email,
+        phone: phone,
+      );
+      if (updated.id != null) {
+        await DatabaseHelper.instance.updateUser(updated);
+      }
+      UserSession.instance.setUser(updated);
+    }
+
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Profile updated successfully!')),
     );
+    Navigator.pop(context);
   }
 
   @override
@@ -69,7 +96,6 @@ class _EditProfileState extends State<EditProfile> {
               ),
             ),
 
-            // Keeps title centered
             const SizedBox(width: 48),
           ],
         ),
@@ -116,7 +142,6 @@ class _EditProfileState extends State<EditProfile> {
                     ),
                   ),
 
-                  // Upload icon
                   Positioned(
                     right: 5,
                     bottom: -2,

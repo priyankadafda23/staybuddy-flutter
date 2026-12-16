@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../resources/database_helper.dart';
 import '../../resources/user_model.dart';
 import '../widgets/admin_navbar.dart';
@@ -36,9 +35,9 @@ class _ManageUsersState extends State<ManageUsers> {
     if (!mounted) return;
     await _loadUsers();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('User deleted successfully')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('User deleted successfully')));
   }
 
   Future<void> _showUserDialog({AppUser? user}) async {
@@ -165,11 +164,7 @@ class _ManageUsersState extends State<ManageUsers> {
               onPressed: () {
                 Navigator.pop(context);
               },
-              icon: const Icon(
-                Icons.arrow_back,
-                color: Colors.black,
-                size: 28,
-              ),
+              icon: const Icon(Icons.arrow_back, color: Colors.black, size: 28),
             ),
             const Expanded(
               child: Center(
@@ -192,22 +187,22 @@ class _ManageUsersState extends State<ManageUsers> {
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : users.isEmpty
-                ? const Center(
-                    child: Text(
-                      'No users found. Tap + to add a user.',
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.only(top: 5, bottom: 90),
-                    itemCount: users.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: buildUserCard(users[index]),
-                      );
-                    },
-                  ),
+            ? const Center(
+                child: Text(
+                  'No users found. Tap + to add a user.',
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.only(top: 5, bottom: 90),
+                itemCount: users.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: buildUserCard(users[index]),
+                  );
+                },
+              ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showUserDialog(),
@@ -229,11 +224,7 @@ class _ManageUsersState extends State<ManageUsers> {
         borderRadius: BorderRadius.circular(25),
         border: Border.all(color: const Color(0xFFE0E0E0), width: 1.5),
         boxShadow: const [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 5,
-            offset: Offset(0, 2),
-          ),
+          BoxShadow(color: Colors.black12, blurRadius: 5, offset: Offset(0, 2)),
         ],
       ),
       child: Row(
@@ -243,9 +234,7 @@ class _ManageUsersState extends State<ManageUsers> {
             height: 58,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isMale
-                  ? const Color(0xFFF2BD67)
-                  : const Color(0xFFC8E986),
+              color: isMale ? const Color(0xFFF2BD67) : const Color(0xFFC8E986),
             ),
             child: ClipOval(
               child: Icon(
@@ -276,10 +265,7 @@ class _ManageUsersState extends State<ManageUsers> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 13),
                 ),
-                Text(
-                  user.phone,
-                  style: const TextStyle(fontSize: 13),
-                ),
+                Text(user.phone, style: const TextStyle(fontSize: 13)),
               ],
             ),
           ),
@@ -302,11 +288,7 @@ class _ManageUsersState extends State<ManageUsers> {
             child: IconButton(
               padding: EdgeInsets.zero,
               onPressed: () => _deleteUser(user),
-              icon: const Icon(
-                Icons.delete,
-                color: Colors.red,
-                size: 20,
-              ),
+              icon: const Icon(Icons.delete, color: Colors.red, size: 20),
             ),
           ),
         ],

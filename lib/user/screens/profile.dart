@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../widgets/user_navbar.dart';
 import 'package:staybuddy/resources/imagestring.dart';
+import 'package:staybuddy/resources/user_model.dart';
+import 'package:staybuddy/resources/user_session.dart';
 import 'edit_profile.dart';
 import 'about.dart';
 import 'faq.dart';
 import 'privacy_policy.dart';
-import 'login.dart';
+import '../../screens/splash_screen.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -48,14 +50,32 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 5),
 
-            const Text(
-              'Darshan Parmar',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ValueListenableBuilder<AppUser?>(
+              valueListenable: UserSession.instance.currentUser,
+              builder: (context, user, _) {
+                final name = (user != null && user.name.isNotEmpty)
+                    ? user.name
+                    : 'Guest User';
+                final email = user?.email ?? '';
+                final phone = user?.phone ?? '';
+
+                return Column(
+                  children: [
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(email, style: const TextStyle(fontSize: 14)),
+                    const SizedBox(height: 2),
+                    Text(phone, style: const TextStyle(fontSize: 14)),
+                  ],
+                );
+              },
             ),
-            const SizedBox(height: 2),
-            const Text('dparmar259@rku.ac.in', style: TextStyle(fontSize: 14)),
-            const SizedBox(height: 2),
-            const Text('+91 50137 46913', style: TextStyle(fontSize: 14)),
             const SizedBox(height: 30),
             profileOption(
               icon: Icons.edit_outlined,
@@ -122,12 +142,14 @@ class ProfilePage extends StatelessWidget {
 
             OutlinedButton(
               onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const UserLoginScreen(),
-                    ),
-                  );
+                UserSession.instance.clear();
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SplashScreen(),
+                  ),
+                  (route) => false,
+                );
               },
 
               style: OutlinedButton.styleFrom(
